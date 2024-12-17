@@ -126,22 +126,22 @@ Time modulators change how quickly items progress through their stages and can e
 - **FormEditorID**: The form ID, editor ID, or local ID of the modulating item.
 - **magnitude**: A multiplier that changes the speed and direction of time progression (e.g., 0.5 means 50% slower, negative values reverse the direction).
 - **color**: RGBA color in hexadecimal format.
-- **sound**: The Sound Descriptor form to be attached to the modulator.
-- **art_object**: The Art Object form for visual effects.
-- **effect_shader**: The Effect Shader form for applied shader effects.
+- **sound**: The Sound Descriptor form to be attached to the stage item.
+- **art_object**: The Art Object form to be attached to the stage item.
+- **effect_shader**: The Effect Shader form to be attached to the stage item.
 
 ### Transformers
 
 Transformers allow items to **bypass the stage cycle** and transform into another form after a specified duration. They affect nearby items or items in the same inventory. Transformers include:
 
-- **FormEditorID**: The form ID, editor ID, or local ID of the item to transform.
-- **finalFormEditorID**: The form ID of the new item after transformation.
+- **FormEditorID**: The ID of the item to transform.
+- **finalFormEditorID**: The ID of the new item after transformation.
 - **duration**: Time (in-game) for the transformation to occur.
 - **allowed_stages**: *(Optional)* Specifies the stages where the transformation can happen. If omitted, all stages are allowed.
 - **color**: RGBA color in hexadecimal format.
 - **sound**: The Sound Descriptor form to be attached during transformation.
-- **art_object**: The Art Object form attached to the transformation process.
-- **effect_shader**: The Effect Shader form for any applied shaders.
+- **art_object**: The Art Object form attached to the transforming item.
+- **effect_shader**: The Effect Shader form attached to the transforming item.
 
 ---
 
