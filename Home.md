@@ -119,7 +119,7 @@ timeModulators:
 
 ### Time Modulators
 
-Time modulators change how quickly items progress through their stages and can even reverse time progression. They are affected by nearby items and include the following properties:
+Time modulators change how quickly items progress through their stages and can even reverse time progression. They affect nearby items or items in the same inventory and include the following properties:
 
 - **allowed_stages**: Specifies which stages the time modulator can affect. If not specified, it applies to all stages.
 
@@ -132,7 +132,7 @@ Time modulators change how quickly items progress through their stages and can e
 
 ### Transformers
 
-Transformers allow items to **bypass the stage cycle** and transform into another form after a specified duration. Transformers include:
+Transformers allow items to **bypass the stage cycle** and transform into another form after a specified duration. They affect nearby items or items in the same inventory. Transformers include:
 
 - **FormEditorID**: The form ID, editor ID, or local ID of the item to transform.
 - **finalFormEditorID**: The form ID of the new item after transformation.
