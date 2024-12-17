@@ -29,7 +29,30 @@ Replace `item_type` with the type of items you want to use (like FOOD). To see t
 
 ### What are Stages?
 
-Items go through different **stages** as time passes. For example, food might go from **Fresh** to **Stale** to **Spoiled**. Each stage changes what the item does or looks like.
+Items go through different **stages** as time passes. For example, food might go from Fresh to Stale to Spoiled. \
+Each stage changes what the item does or looks like and can have specific properties defined in YAML files under the `stages` section. Here’s what you can set for each stage:
+
+- **no**: *(Required)* A unique number identifying the stage. It must start at `0` for the initial stage and increment by `1` for each subsequent stage.
+- **name**: The name of the stage (e.g., Fresh, Stale).
+- **FormEditorID**: The form ID, editor ID, or local ID for the item at this stage.
+- **duration**: The time (in-game) the item remains in this stage.
+- **value**: Overrides the item’s value during this stage.
+- **weight**: Overrides the item’s weight during this stage.
+- **crafting\_allowed**: *(Boolean)* Whether the item can be used in crafting at this stage.
+- **mgeffect**: A list of magic effects that override the item's default effects during this stage. Each effect includes:
+  - **FormEditorID**: The form editor ID of the magic effect.
+  - **magnitude**: The strength of the effect.
+  - **duration**: Duration of the effect.
+- **color**: A hexadecimal value (RGBA) defining the item’s color at this stage.
+- **sound**: The Sound Descriptor form to be attached to the item at this stage.
+- **art\_object**: The Art Object form to be attached to the item at this stage.
+- **effect\_shader**: The Effect Shader form to be attached to the item at this stage.
+
+These properties allow complete customization of each stage's behavior, appearance, and functionality. If any required field is missing, the stage will be ignored or result in an error.
+
+### Final Form *(Required)*
+
+- **finalFormEditorID**: Specifies the **terminal item** that the item transforms into after completing all stages. This field is **mandatory** for any preset to function.
 
 ### Default Settings
 
@@ -85,6 +108,40 @@ timeModulators:
     magnitude: 0.5  # Time progresses 50% slower
     color: 61b6f3a3
 ```
+
+---
+
+## Additional Features
+
+### Containers
+
+- **containers**: A list of containers (form IDs, editor IDs, or local IDs) that allow evolution **only** when the item is in those specified containers or inventories.
+
+### Time Modulators
+
+Time modulators change how quickly items progress through their stages and can even reverse time progression. They are affected by nearby items and include the following properties:
+
+- **allowed_stages**: Specifies which stages the time modulator can affect. If not specified, it applies to all stages.
+
+- **FormEditorID**: The form ID, editor ID, or local ID of the modulating item.
+- **magnitude**: A multiplier that changes the speed and direction of time progression (e.g., 0.5 means 50% slower, negative values reverse the direction).
+- **color**: RGBA color in hexadecimal format.
+- **sound**: The Sound Descriptor form to be attached to the modulator.
+- **art_object**: The Art Object form for visual effects.
+- **effect_shader**: The Effect Shader form for applied shader effects.
+
+### Transformers
+
+Transformers allow items to **bypass the stage cycle** and transform into another form after a specified duration. Transformers include:
+
+- **FormEditorID**: The form ID, editor ID, or local ID of the item to transform.
+- **finalFormEditorID**: The form ID of the new item after transformation.
+- **duration**: Time (in-game) for the transformation to occur.
+- **allowed_stages**: *(Optional)* Specifies the stages where the transformation can happen. If omitted, all stages are allowed.
+- **color**: RGBA color in hexadecimal format.
+- **sound**: The Sound Descriptor form to be attached during transformation.
+- **art_object**: The Art Object form attached to the transformation process.
+- **effect_shader**: The Effect Shader form for any applied shaders.
 
 ---
 
