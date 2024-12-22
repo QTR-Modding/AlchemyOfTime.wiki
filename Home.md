@@ -33,14 +33,14 @@ Items go through different **stages** as time passes. For example, food might go
 Each stage changes what the item does or looks like and can have specific properties defined in YAML files under the `stages` section. Here’s what you can set for each stage:
 
 - **no**: *(Required)* A unique number identifying the stage. It must start at `0` for the initial stage and increment by `1` for each subsequent stage.
-- **name**: The name of the stage (e.g., Fresh, Stale).
-- **FormEditorID**: The form ID, editor ID, or local ID for the item at this stage.
-- **duration**: The time (in-game) the item remains in this stage.
+- **FormEditorID**: *(Required)* The form ID, editor ID, or local ID for the item at this stage. Stage `0` is reserved for the original/initial item, hence **you do not need to specify the **FormEditorID** for stage `0`**. If not specified for later stages, a dynamic form based on the original item will be used.
+- **name**: The name of the stage (e.g., Fresh, Stale). This name will appear next to the original item name in parentheses if the stage is a dynamic form.
+- **duration**: *(Required)* The time (in-game) the item remains in this stage.
 - **value**: Overrides the item’s value during this stage.
 - **weight**: Overrides the item’s weight during this stage.
 - **crafting\_allowed**: *(Boolean)* Whether the item can be used in crafting at this stage.
 - **mgeffect**: A list of magic effects that override the item's default effects during this stage. Each effect includes:
-  - **FormEditorID**: The form editor ID of the magic effect.
+  - **FormEditorID**: The form editor ID of the magic effect. Leaving this empty will result in an empty magic effect, useful if you want to remove the original magic effect on the item.
   - **magnitude**: The strength of the effect.
   - **duration**: Duration of the effect.
 - **color**: A hexadecimal value (RGBA) defining the item’s color at this stage.
@@ -52,7 +52,7 @@ These properties allow complete customization of each stage's behavior, appearan
 
 ### Final Form *(Required)*
 
-- **finalFormEditorID**: Specifies the **terminal item** that the item transforms into after completing all stages. This field is **mandatory** for any preset to function.
+- **finalFormEditorID**: *(Required)* Specifies the **terminal item** that the item transforms into after completing all stages. This field is **mandatory** for any preset to function.
 
 ### Default Settings
 
@@ -123,27 +123,27 @@ Time modulators change how quickly items progress through their stages and can e
 
 - **allowed_stages**: Specifies which stages the time modulator can affect. If not specified, it applies to all stages.
 
-- **FormEditorID**: The form ID, editor ID, or local ID of the modulating item.
-- **magnitude**: A multiplier that changes the speed and direction of time progression (e.g., 0.5 means 50% slower, negative values reverse the direction).
-- **color**: *(Optional)* RGBA color in hexadecimal format.
-- **sound**: *(Optional)* The Sound Descriptor form to be attached to the stage item.
-- **art_object**: *(Optional)* The Art Object form to be attached to the stage item.
-- **effect_shader**: *(Optional)* The Effect Shader form to be attached to the stage item.
-- **containers**: *(Optional)* Specifies the containers (form IDs, editor IDs, or local IDs) where the time modulator is allowed to take effect. Can be a scalar or array type.
+- **FormEditorID**: *(Required)* The form ID, editor ID, or local ID of the modulating item.
+- **magnitude**: *(Required)* A multiplier that changes the speed and direction of time progression (e.g., 0.5 means 50% slower, negative values reverse the direction).
+- **color**: RGBA color in hexadecimal format.
+- **sound**: The Sound Descriptor form to be attached to the stage item.
+- **art_object**: The Art Object form to be attached to the stage item.
+- **effect_shader**: The Effect Shader form to be attached to the stage item.
+- **containers**: Specifies the containers (form IDs, editor IDs, or local IDs) where the time modulator is allowed to take effect. Can be a scalar or array type.
 
 ### Transformers
 
 Transformers allow items to **bypass the stage cycle** and transform into another form after a specified duration. They affect nearby items or items in the same inventory. Transformers include:
 
-- **FormEditorID**: The ID of the item to transform.
-- **finalFormEditorID**: The ID of the new item after transformation.
-- **duration**: Time (in-game) for the transformation to occur.
-- **allowed_stages**: *(Optional)* Specifies the stages where the transformation can happen. If omitted, all stages are allowed.
-- **color**: *(Optional)* RGBA color in hexadecimal format.
-- **sound**: *(Optional)* The Sound Descriptor form to be attached during transformation.
-- **art_object**: *(Optional)* The Art Object form attached to the transforming item.
-- **effect_shader**: *(Optional)* The Effect Shader form attached to the transforming item.
-- **containers**: *(Optional)* Specifies the containers (form IDs, editor IDs, or local IDs) where the transformer is allowed to take effect. Can be a scalar or array type.
+- **FormEditorID**: *(Required)* The ID of the item to transform.
+- **finalFormEditorID**: *(Required)* The ID of the new item after transformation.
+- **duration**: *(Required)* Time (in-game) for the transformation to occur.
+- **allowed_stages**: Specifies the stages where the transformation can happen. If omitted, all stages are allowed.
+- **color**: RGBA color in hexadecimal format.
+- **sound**: The Sound Descriptor form to be attached during transformation.
+- **art_object**: The Art Object form attached to the transforming item.
+- **effect_shader**: The Effect Shader form attached to the transforming item.
+- **containers**: Specifies the containers (form IDs, editor IDs, or local IDs) where the transformer is allowed to take effect. Can be a scalar or array type.
 
 ---
 
@@ -162,7 +162,7 @@ Custom settings go into files in this folder:
 SKSE\Plugins\AlchemyOfTime\<ITEMTYPE>\custom\
 ```
 
-You can add as many files as you want. Each file is treated as a custom setting.
+You can add as many files as you want.
 
 ### Example Custom File
 
