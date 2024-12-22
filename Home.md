@@ -199,7 +199,7 @@ ownerLists:
 
 ### What is an Addon?
 
-Addons let you add **extra behaviors** to items, like slowing time or turning items into something new. They work by targeting specific items using the "forms" field, which lists the form IDs, Editor IDs, or local IDs of items the addon behaviors will modify. This field can be a scalar or an array type in the YAML configuration. They are made up of two key parts:
+Addons let you add **extra behaviors** to items, like slowing time or turning items into something new. They work by targeting specific items using the **forms** field, which lists the form IDs, Editor IDs, or local IDs of items the addon behaviors will modify. This field can be a scalar or an array type in the YAML configuration. They are made up of two key parts:
 
 1. **Time Modulators**
 2. **Transformers**
