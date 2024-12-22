@@ -125,10 +125,11 @@ Time modulators change how quickly items progress through their stages and can e
 
 - **FormEditorID**: The form ID, editor ID, or local ID of the modulating item.
 - **magnitude**: A multiplier that changes the speed and direction of time progression (e.g., 0.5 means 50% slower, negative values reverse the direction).
-- **color**: RGBA color in hexadecimal format.
-- **sound**: The Sound Descriptor form to be attached to the stage item.
-- **art_object**: The Art Object form to be attached to the stage item.
-- **effect_shader**: The Effect Shader form to be attached to the stage item.
+- **color**: *(Optional)* RGBA color in hexadecimal format.
+- **sound**: *(Optional)* The Sound Descriptor form to be attached to the stage item.
+- **art_object**: *(Optional)* The Art Object form to be attached to the stage item.
+- **effect_shader**: *(Optional)* The Effect Shader form to be attached to the stage item.
+- **containers**: *(Optional)* Specifies the containers (form IDs, editor IDs, or local IDs) where the time modulator is allowed to take effect. Can be a scalar or array type.
 
 ### Transformers
 
@@ -138,10 +139,11 @@ Transformers allow items to **bypass the stage cycle** and transform into anothe
 - **finalFormEditorID**: The ID of the new item after transformation.
 - **duration**: Time (in-game) for the transformation to occur.
 - **allowed_stages**: *(Optional)* Specifies the stages where the transformation can happen. If omitted, all stages are allowed.
-- **color**: RGBA color in hexadecimal format.
-- **sound**: The Sound Descriptor form to be attached during transformation.
-- **art_object**: The Art Object form attached to the transforming item.
-- **effect_shader**: The Effect Shader form attached to the transforming item.
+- **color**: *(Optional)* RGBA color in hexadecimal format.
+- **sound**: *(Optional)* The Sound Descriptor form to be attached during transformation.
+- **art_object**: *(Optional)* The Art Object form attached to the transforming item.
+- **effect_shader**: *(Optional)* The Effect Shader form attached to the transforming item.
+- **containers**: *(Optional)* Specifies the containers (form IDs, editor IDs, or local IDs) where the transformer is allowed to take effect. Can be a scalar or array type.
 
 ---
 
