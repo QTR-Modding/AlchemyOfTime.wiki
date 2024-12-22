@@ -190,6 +190,7 @@ ownerLists:
     timeModulators:
       - FormEditorID: IceWraithTeeth
         magnitude: 0.7
+
 ```
 
 ---
@@ -198,7 +199,7 @@ ownerLists:
 
 ### What is an Addon?
 
-Addons let you add **extra behaviors** to items, like slowing time or turning items into something new. They are made up of two key parts:
+Addons let you add **extra behaviors** to items, like slowing time or turning items into something new. They work by targeting specific items using the "forms" field, which lists the form IDs, Editor IDs, or local IDs of items the addon behaviors will modify. This field can be a scalar or an array type in the YAML configuration. They are made up of two key parts:
 
 1. **Time Modulators**
 2. **Transformers**
@@ -209,7 +210,7 @@ Here’s an example addon file combining both time modulators and transformers:
 
 ```yaml
 formsLists:
-  - forms: 03003540  # Target form (item)
+  - forms: 03003540  # Target form (item): form ID, Editor ID, or local ID; can be scalar or array type
     transformers:
       - FormEditorID: 000d61b6
         finalFormEditorID: 0300353F  # New item (cooked version)
@@ -322,6 +323,38 @@ stages:
 
 ### 5. Use Local IDs if EditorIDs or FormIDs do not work: https://thiago099.github.io/spid-helper/ 
 #### Example: `0x1~quantAoTBBQ.esp`
+
+### 6. Unique Overarching Node Names
+
+Custom settings and addon settings have their unique overarching node names. These nodes act as identifiers for their respective settings and must be used correctly to avoid conflicts.
+
+#### Node Names:
+
+- **ownerLists**: Used for custom settings, which define specific item behaviors or overrides.
+- **formsLists**: Used for addon settings, which define additional behaviors like transformers and time modulators.
+
+#### Example:
+
+For custom settings:
+```yaml
+ownerLists:
+  - owners: [Soup, Stew]
+    stages:
+      - name: Fresh
+        duration: 1
+```
+
+For addon settings:
+```yaml
+formsLists:
+  - forms: 03003540  # Target form (item)
+    transformers:
+      - FormEditorID: 000d61b6
+        finalFormEditorID: 0300353F
+        duration: 0.05
+```
+
+
 
 ---
 
