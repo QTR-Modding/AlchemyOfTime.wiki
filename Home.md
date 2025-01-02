@@ -248,7 +248,8 @@ Wine
 ```
 
 This will stop all items with "Book," "Scroll," or "Wine" in their name from being changed.
-
+If you want to exclude using EditorIDs you need to put the full EditorID of each item.
+For excluding with FormIDs, use 8 digits that include the index, e.g. E8000807.
 ---
 
 ## Tips
