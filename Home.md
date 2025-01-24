@@ -6,7 +6,7 @@
 
 To set it up, you'll use **INI**, **YAML**, and **TXT** files, which are easy to edit.
 
-Supported items are FOOD, INGR, MEDC, POSN, ARMO, WEAP, SCRL, BOOK, SLGM, MISC
+Supported item types are FOOD, INGR, MEDC, POSN, ARMO, WEAP, SCRL, BOOK, SLGM, MISC
 
 ---
 
