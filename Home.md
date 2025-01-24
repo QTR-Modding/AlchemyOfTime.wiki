@@ -6,8 +6,7 @@
 
 To set it up, you'll use **INI**, **YAML**, and **TXT** files, which are easy to edit.
 
-If you want to see which items are supported, look at `moduleskeyvals` in the [Settings.h file](https://github.com/QY-MODS/AlchemyOfTime/blob/main/include/Settings.h).
-
+Supported items are FOOD, INGR, MEDC, POSN, ARMO, WEAP, SCRL, BOOK, SLGM, MISC
 ---
 
 ## Getting Started
