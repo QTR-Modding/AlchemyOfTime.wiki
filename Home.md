@@ -121,8 +121,6 @@ timeModulators:
 
 Time modulators change how quickly items progress through their stages and can even reverse time progression. They affect nearby items or items in the same inventory and include the following properties:
 
-- **allowed_stages**: Specifies which stages the time modulator can affect. If not specified, it applies to all stages.
-
 - **FormEditorID**: *(Required)* The form ID, editor ID, or local ID of the modulating item.
 - **magnitude**: *(Required)* A multiplier that changes the speed and direction of time progression (e.g., 0.5 means 50% slower, negative values reverse the direction).
 - **color**: RGBA color in hexadecimal format.
