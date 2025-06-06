@@ -35,7 +35,7 @@ Each stage changes what the item does or looks like and can have specific proper
 - **no**: *(Required)* A unique number identifying the stage. It must start at `0` for the initial stage and increment by `1` for each subsequent stage.
 - **FormEditorID**: *(Required)* The form ID, editor ID, or local ID for the item at this stage. Stage `0` is reserved for the original/initial item, hence **you do not need to specify the **FormEditorID** for stage `0`**. If not specified for later stages, a dynamic form based on the original item will be used.
 - **name**: The name of the stage (e.g., Fresh, Stale). This name will appear next to the original item name in parentheses if the stage is a dynamic form.
-- **duration**: *(Required)* The time (in-game) the item remains in this stage.
+- **duration**: *(Required)* The time (in-game hours) the item remains in this stage.
 - **value**: Overrides the item’s value during this stage.
 - **weight**: Overrides the item’s weight during this stage.
 - **crafting\_allowed**: *(Boolean)* Whether the item can be used in crafting at this stage.
