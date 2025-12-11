@@ -59,6 +59,7 @@ These properties allow complete customization of each stage's behavior, appearan
 - **Default settings** affect all items of a specific type.
 - These are stored in files named `AoT_default<ITEMTYPE>.yml`. For example, food uses `AoT_defaultFOOD.yml`.
 - Default settings apply to every item of that type unless you make a **custom setting** for specific items.
+> ⚠️ Default settings must have a `duration` less than 9999 **or** the Form that the default setting would apply must have an [Addon](https://github.com/QTR-Modding/AlchemyOfTime/wiki#addon).
 
 #### Example Default File
 
