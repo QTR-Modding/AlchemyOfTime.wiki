@@ -328,7 +328,11 @@ stages:
 ### 5. Use Local IDs if EditorIDs or FormIDs do not work: https://thiago099.github.io/spid-helper/ 
 #### Example: `0x1~quantAoTBBQ.esp`
 
-### 6. Unique Overarching Node Names
+### 6. Use Form Groups
+**Anywhere** where you write the ID of a form, you can put the name of a [form group](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups) instead! This includes [exclude lists](https://github.com/QTR-Modding/AlchemyOfTime/wiki#3-multiple-owners) and [multiple owners](https://github.com/QTR-Modding/AlchemyOfTime/wiki#3-multiple-owners). <br>
+Put your form group `txt` files in `SKSE/Plugins/AlchemyOfTime/formGroups`.
+
+### 7. Unique Overarching Node Names
 
 Custom settings and addon settings have their unique overarching node names. These nodes act as identifiers for their respective settings and must be used correctly to avoid conflicts.
 
@@ -368,6 +372,7 @@ formsLists:
 - **Custom Settings**: `SKSE\Plugins\AlchemyOfTime\<ITEMTYPE>\custom\`
 - **Addon**: `SKSE\Plugins\AlchemyOfTime\<ITEMTYPE>\addon\`
 - **Exclude Lists**: `SKSE\Plugins\AlchemyOfTime\<ITEMTYPE>\exclude\`
+- **Form Groups**: `SKSE/Plugins/AlchemyOfTime/formGroups`
 
 You can replace `<ITEMTYPE>` with the type of items you want to change (like FOOD, BOOK, etc.). Check `moduleskeyvals` in the [Settings.h file](https://github.com/QY-MODS/AlchemyOfTime/blob/main/include/Settings.h) for the full list.
 
@@ -380,6 +385,7 @@ The **Alchemy of Time** mod gives you full control over how items behave in your
 - Customize specific items with **custom settings**.
 - Add extra effects using **addons** with **time modulators** and **transformers**.
 - Exclude items you don’t want to change.
+- Use form groups to keep things tidy.
 
 Make sure to double-check your **indentations** so your files work correctly!
 
